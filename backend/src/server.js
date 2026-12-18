@@ -1,4 +1,9 @@
 
+import dns from "node:dns";
+
+// Fix DNS resolution for MongoDB Atlas SRV records
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -54,10 +59,7 @@ const io = new Server(httpServer, {
   },
 });
 
-// Make Socket.IO available to API controllers.
 app.set("io", io);
-
-// Register JWT authentication and lounge socket events.
 registerSocketHandlers(io);
 
 // ==========================================
@@ -97,7 +99,6 @@ async function startServer() {
   try {
     await connectDB();
 
-    // Recover unfinished/expired Soundclashes after startup.
     await recoverExpiredSoundclashes(io);
 
     let recoveryInProgress = false;
