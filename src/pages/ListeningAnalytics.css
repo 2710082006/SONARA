@@ -1,0 +1,134 @@
+
+.analytics-page {
+  min-height: 100%;
+  padding: 32px;
+  color: #f5f5ff;
+}
+
+.analytics-header {
+  margin-bottom: 30px;
+}
+
+.analytics-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b4a1ff;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.analytics-header h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(30px, 5vw, 46px);
+}
+
+.analytics-header p,
+.analytics-card p,
+.analytics-empty,
+.analytics-note {
+  color: #a5a5bd;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-card,
+.analytics-genres {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.analytics-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.14);
+  color: #b4a1ff;
+}
+
+.analytics-card p {
+  margin: 18px 0 8px;
+  font-size: 13px;
+}
+
+.analytics-card h2 {
+  margin: 0;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.analytics-genres {
+  margin-top: 22px;
+}
+
+.analytics-genres h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.analytics-genre + .analytics-genre {
+  margin-top: 20px;
+}
+
+.analytics-genre-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.analytics-genre-label span:last-child {
+  color: #a5a5bd;
+}
+
+.analytics-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.analytics-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+}
+
+.analytics-note {
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .analytics-page {
+    padding: 20px 14px;
+  }
+
+  .analytics-grid {
+    gap: 10px;
+  }
+
+  .analytics-card,
+  .analytics-genres {
+    padding: 16px;
+  }
+
+  .analytics-card h2 {
+    font-size: 21px;
+  }
+}
